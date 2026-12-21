@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { TASK_CATEGORIES } from '../data/sampleTasks';
+import { TASK_CATEGORIES, TASK_PRIORITIES } from '../data/sampleTasks';
 
 function TaskForm({ initialValues, submitLabel = 'Save Task' }) {
   const [title, setTitle] = useState(initialValues?.title || '');
   const [description, setDescription] = useState(initialValues?.description || '');
   const [dueDate, setDueDate] = useState(initialValues?.dueDate || '');
   const [category, setCategory] = useState(initialValues?.category || TASK_CATEGORIES[0]);
+  const [priority, setPriority] = useState(initialValues?.priority || 'Medium');
   const [notes, setNotes] = useState(initialValues?.notes || '');
   const [feedback, setFeedback] = useState('');
 
@@ -20,6 +21,7 @@ function TaskForm({ initialValues, submitLabel = 'Save Task' }) {
       description,
       dueDate,
       category,
+      priority,
       notes,
     });
 
@@ -70,6 +72,21 @@ function TaskForm({ initialValues, submitLabel = 'Save Task' }) {
           {TASK_CATEGORIES.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="task-priority">Priority</label>
+        <select
+          id="task-priority"
+          value={priority}
+          onChange={(e) => setPriority(e.target.value)}
+        >
+          {TASK_PRIORITIES.map((level) => (
+            <option key={level} value={level}>
+              {level}
             </option>
           ))}
         </select>
