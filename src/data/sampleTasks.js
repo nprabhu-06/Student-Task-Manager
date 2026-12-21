@@ -6,6 +6,8 @@ export const TASK_CATEGORIES = [
   'Learning',
 ];
 
+export const TASK_PRIORITIES = ['High', 'Medium', 'Low'];
+
 export const sampleTasks = [
   {
     id: 'task-1',
@@ -14,6 +16,7 @@ export const sampleTasks = [
     category: 'Assignment',
     dueDate: '2026-12-22',
     status: 'pending',
+    priority: 'High',
     notes: 'Include Big-O comparison table for balanced vs unbalanced trees.',
   },
   {
@@ -23,6 +26,7 @@ export const sampleTasks = [
     category: 'Examination',
     dueDate: '2026-12-24',
     status: 'pending',
+    priority: 'High',
     notes: 'Focus on Banker algorithm examples from lecture 7.',
   },
   {
@@ -32,6 +36,7 @@ export const sampleTasks = [
     category: 'Project',
     dueDate: '2026-12-23',
     status: 'completed',
+    priority: 'Medium',
     notes: 'Shared Figma link in the group channel.',
   },
   {
@@ -41,6 +46,7 @@ export const sampleTasks = [
     category: 'Assignment',
     dueDate: '2026-12-21',
     status: 'completed',
+    priority: 'Medium',
     notes: 'Double-check question 9 matrix determinant.',
   },
   {
@@ -50,6 +56,7 @@ export const sampleTasks = [
     category: 'Learning',
     dueDate: '2026-12-26',
     status: 'pending',
+    priority: 'Low',
     notes: 'Check official docs for useParams and useNavigate patterns.',
   },
   {
@@ -59,6 +66,7 @@ export const sampleTasks = [
     category: 'Personal',
     dueDate: '2026-12-21',
     status: 'pending',
+    priority: 'High',
     notes: 'Portal closes maintenance at 10 PM.',
   },
   {
@@ -68,6 +76,7 @@ export const sampleTasks = [
     category: 'Examination',
     dueDate: '2026-12-27',
     status: 'pending',
+    priority: 'Medium',
     notes: 'Review ER-to-relational mapping worksheet.',
   },
   {
@@ -77,6 +86,7 @@ export const sampleTasks = [
     category: 'Project',
     dueDate: '2026-12-20',
     status: 'completed',
+    priority: 'High',
     notes: 'All 4 teammates accepted collaborator invites.',
   },
   {
@@ -86,6 +96,7 @@ export const sampleTasks = [
     category: 'Assignment',
     dueDate: '2026-12-28',
     status: 'pending',
+    priority: 'Low',
     notes: 'Minimum 5 peer-reviewed references required.',
   },
   {
@@ -95,6 +106,7 @@ export const sampleTasks = [
     category: 'Personal',
     dueDate: '2026-12-19',
     status: 'completed',
+    priority: 'Low',
     notes: 'Kept Sunday evenings free for catch-up.',
   },
   {
@@ -104,6 +116,7 @@ export const sampleTasks = [
     category: 'Learning',
     dueDate: '2026-12-29',
     status: 'pending',
+    priority: 'Medium',
     notes: '',
   },
   {
@@ -113,6 +126,7 @@ export const sampleTasks = [
     category: 'Project',
     dueDate: '2026-12-30',
     status: 'pending',
+    priority: 'High',
     notes: 'Coordinate schema names with backend teammate.',
   },
 ];

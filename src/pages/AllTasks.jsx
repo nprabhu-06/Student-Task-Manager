@@ -1,18 +1,39 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowUpDown, Search } from 'lucide-react';
 import TaskList from '../components/TaskList';
 import { TASK_CATEGORIES } from '../data/sampleTasks';
 import { getTasks } from '../services/taskStorage';
 
+const PRIORITY_WEIGHT = {
+  High: 3,
+  Medium: 2,
+  Low: 1,
+};
+
 function AllTasks() {
-  const tasks = getTasks();
+  const [tasks, setTasks] = useState(() => getTasks());
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [prioritySort, setPrioritySort] = useState('default');
+
+  const handlePriorityChange = (taskId, newPriority) => {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, priority: newPriority } : t))
+    );
+  };
 
   // TODO: Implement search filtering by task title/description using searchQuery
   // TODO: Implement category filtering using selectedCategory
   // TODO: Add proper empty state UI when search/filter returns no matching tasks
-  const displayedTasks = tasks;
+  const displayedTasks = [...tasks].sort((a, b) => {
+    if (prioritySort === 'high-to-low') {
+      return (PRIORITY_WEIGHT[b.priority] || 2) - (PRIORITY_WEIGHT[a.priority] || 2);
+    }
+    if (prioritySort === 'low-to-high') {
+      return (PRIORITY_WEIGHT[a.priority] || 2) - (PRIORITY_WEIGHT[b.priority] || 2);
+    }
+    return 0;
+  });
 
   return (
     <div className="page-container">
@@ -48,9 +69,24 @@ function AllTasks() {
             ))}
           </select>
         </div>
+
+        <div className="filter-control">
+          <label htmlFor="priority-sort">
+            <ArrowUpDown size={14} /> Sort by Priority
+          </label>
+          <select
+            id="priority-sort"
+            value={prioritySort}
+            onChange={(e) => setPrioritySort(e.target.value)}
+          >
+            <option value="default">Default Order</option>
+            <option value="high-to-low">Priority: High to Low</option>
+            <option value="low-to-high">Priority: Low to High</option>
+          </select>
+        </div>
       </div>
 
-      <TaskList tasks={displayedTasks} />
+      <TaskList tasks={displayedTasks} onPriorityChange={handlePriorityChange} />
     </div>
   );
 }
