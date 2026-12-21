@@ -1,88 +1,102 @@
+
 import { useState } from 'react';
 import { TASK_CATEGORIES } from '../data/sampleTasks';
 
-function TaskForm({ initialValues, submitLabel = 'Save Task' }) {
+function TaskForm({
+  initialValues,
+  submitLabel = 'Save Task',
+  onSubmit,
+}) {
   const [title, setTitle] = useState(initialValues?.title || '');
   const [description, setDescription] = useState(initialValues?.description || '');
   const [dueDate, setDueDate] = useState(initialValues?.dueDate || '');
-  const [category, setCategory] = useState(initialValues?.category || TASK_CATEGORIES[0]);
+  const [category, setCategory] = useState(
+    initialValues?.category || TASK_CATEGORIES[0]
+  );
   const [notes, setNotes] = useState(initialValues?.notes || '');
   const [feedback, setFeedback] = useState('');
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    // TODO: Add form validation (required title, valid due date, max lengths, inline error messages)
-    // TODO: Call createTask() or updateTask() from src/services/taskStorage.js to persist changes
-    // TODO: Redirect to /tasks or task details page after successful save
-    console.log('Form submitted (not persisted yet):', {
-      title,
-      description,
+    if (!title.trim() || !description.trim() || !dueDate) {
+      setFeedback('Please fill in the title, description, and due date.');
+      return;
+    }
+
+    const taskData = {
+      title: title.trim(),
+      description: description.trim(),
       dueDate,
       category,
-      notes,
-    });
+      notes: notes.trim(),
+    };
 
-    setFeedback('TODO: Task creation/editing is not wired to LocalStorage yet.');
+    const success = onSubmit?.(taskData);
+
+    if (success === false) {
+      setFeedback('Unable to save task. Please try again.');
+    }
   };
 
   return (
     <form className="task-form" onSubmit={handleSubmit}>
       <div className="form-group">
-        <label htmlFor="task-title">Task Title</label>
+        <label htmlFor="title">Task Title</label>
         <input
-          id="task-title"
+          id="title"
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="e.g., Algorithms Assignment 3"
+          placeholder="Enter task title"
+          required
         />
       </div>
 
       <div className="form-group">
-        <label htmlFor="task-description">Description</label>
+        <label htmlFor="description">Description</label>
         <textarea
-          id="task-description"
-          rows="3"
+          id="description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Describe what needs to be done..."
+          placeholder="Describe your task"
+          required
         />
       </div>
 
       <div className="form-group">
-        <label htmlFor="task-due-date">Due Date</label>
+        <label htmlFor="dueDate">Due Date</label>
         <input
-          id="task-due-date"
+          id="dueDate"
           type="date"
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
+          required
         />
       </div>
 
       <div className="form-group">
-        <label htmlFor="task-category">Category</label>
+        <label htmlFor="category">Category</label>
         <select
-          id="task-category"
+          id="category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         >
-          {TASK_CATEGORIES.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
+          {TASK_CATEGORIES.map((item) => (
+            <option key={item} value={item}>
+              {item}
             </option>
           ))}
         </select>
       </div>
 
       <div className="form-group">
-        <label htmlFor="task-notes">Optional Notes</label>
+        <label htmlFor="notes">Additional Notes</label>
         <textarea
-          id="task-notes"
-          rows="3"
+          id="notes"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Links, textbook chapters, reminders..."
+          placeholder="Optional notes"
         />
       </div>
 

@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import TaskList from '../components/TaskList';
@@ -5,19 +6,23 @@ import { TASK_CATEGORIES } from '../data/sampleTasks';
 import { getTasks } from '../services/taskStorage';
 
 function AllTasks() {
-  const tasks = getTasks();
+  const [tasks, setTasks] = useState(() => getTasks());
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // TODO: Implement search filtering by task title/description using searchQuery
-  // TODO: Implement category filtering using selectedCategory
-  // TODO: Add proper empty state UI when search/filter returns no matching tasks
+  const handleTaskChange = () => {
+    setTasks(getTasks());
+  };
+
+  // Search and category filtering are left for Person 2.
   const displayedTasks = tasks;
 
   return (
     <div className="page-container">
       <h1>All Tasks</h1>
-      <p className="page-subtitle">Browse all assignments, exams, projects, and personal tasks.</p>
+      <p className="page-subtitle">
+        Browse all assignments, exams, projects, and personal tasks.
+      </p>
 
       <div className="filters-bar">
         <div className="filter-control">
@@ -29,7 +34,7 @@ function AllTasks() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by title or description (TODO)"
+            placeholder="Search by title or description"
           />
         </div>
 
@@ -40,7 +45,7 @@ function AllTasks() {
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
           >
-            <option value="All">All Categories (TODO)</option>
+            <option value="All">All Categories</option>
             {TASK_CATEGORIES.map((category) => (
               <option key={category} value={category}>
                 {category}
@@ -50,7 +55,10 @@ function AllTasks() {
         </div>
       </div>
 
-      <TaskList tasks={displayedTasks} />
+      <TaskList
+        tasks={displayedTasks}
+        onTaskChange={handleTaskChange}
+      />
     </div>
   );
 }

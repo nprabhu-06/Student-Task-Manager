@@ -1,17 +1,38 @@
+
 import { Link } from 'react-router-dom';
 import { Calendar, CheckCircle2, Clock, Tag, Trash2 } from 'lucide-react';
+import {
+  toggleTaskStatus,
+  deleteTask,
+} from '../services/taskStorage';
 
-function TaskCard({ task }) {
+function TaskCard({ task, onTaskChange }) {
   const isCompleted = task.status === 'completed';
 
   const handleToggleStatus = () => {
-    // TODO: Implement task completion status update and persist to LocalStorage
-    alert(`TODO: Mark "${task.title}" as ${isCompleted ? 'pending' : 'completed'}.`);
+    const updatedTask = toggleTaskStatus(task.id);
+
+    if (updatedTask) {
+      onTaskChange?.();
+    } else {
+      alert('Could not update task status. Please try again.');
+    }
   };
 
   const handleDelete = () => {
-    // TODO: Implement task deletion with confirmation and LocalStorage update
-    alert(`TODO: Delete task "${task.title}" (${task.id}).`);
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${task.title}"?`
+    );
+
+    if (!confirmed) return;
+
+    const deleted = deleteTask(task.id);
+
+    if (deleted) {
+      onTaskChange?.();
+    } else {
+      alert('Could not delete task. Please try again.');
+    }
   };
 
   return (
@@ -20,6 +41,7 @@ function TaskCard({ task }) {
         <h3 className="task-title">
           <Link to={`/tasks/${task.id}`}>{task.title}</Link>
         </h3>
+
         <span className={`status-badge ${isCompleted ? 'status-completed' : 'status-pending'}`}>
           {isCompleted ? <CheckCircle2 size={14} /> : <Clock size={14} />}
           {task.status}
@@ -41,10 +63,20 @@ function TaskCard({ task }) {
         <Link to={`/tasks/${task.id}`} className="btn-link">
           View Details
         </Link>
-        <button type="button" onClick={handleToggleStatus} className="btn-basic">
+
+        <button
+          type="button"
+          onClick={handleToggleStatus}
+          className="btn-basic"
+        >
           {isCompleted ? 'Mark Pending' : 'Mark Completed'}
         </button>
-        <button type="button" onClick={handleDelete} className="btn-basic btn-danger">
+
+        <button
+          type="button"
+          onClick={handleDelete}
+          className="btn-basic btn-danger"
+        >
           <Trash2 size={14} /> Delete
         </button>
       </div>
